@@ -1,10 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="The Copper Kettle Café – Specialty coffee, delicious food and memorable moments in Pune.">
+  <meta name="description" content="The Copper Kettle Café — a premium café concept in Pune serving coffee, comfort food and sweet treats.">
+  <meta name="theme-color" content="#211914">
   <title>The Copper Kettle Café | Pune</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,806 +13,993 @@
 
   <style>
     :root {
-      --brand: #b66b43;
-      --brand-dark: #75432e;
-      --cream: #f8f4ed;
-      --dark: #29231f;
-      --muted: #776e67;
-      --white: #ffffff;
+      --brand: #bd784f;
+      --brand-dark: #8d5133;
+      --cream: #f8f3eb;
+      --cream-deep: #eee5d9;
+      --dark: #29211c;
+      --dark-soft: #3b3028;
+      --muted: #786d64;
+      --white: #fff;
+      --gold: #d8ad7b;
+      --green: #477b55;
+      --shadow: 0 18px 55px rgba(41, 33, 28, .12);
+      --radius: 14px;
     }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 85px;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
     body {
-      font-family: 'DM Sans', sans-serif;
+      font-family: "DM Sans", sans-serif;
       color: var(--dark);
       background: var(--cream);
       line-height: 1.7;
+      overflow-x: hidden;
     }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    img {
-      display: block;
-      width: 100%;
-      object-fit: cover;
-    }
-
-    .container {
-      width: min(1120px, 90%);
-      margin: auto;
-    }
-
-    h1, h2, h3 {
-      font-family: 'Playfair Display', serif;
-      line-height: 1.2;
-    }
-
-    .section {
-      padding: 90px 0;
-    }
-
+    body.modal-open { overflow: hidden; }
+    img { display: block; width: 100%; object-fit: cover; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .container { width: min(1160px, 90%); margin: auto; }
+    .section { padding: 96px 0; }
     .section-label {
-      color: var(--brand);
+      color: var(--brand-dark);
       text-transform: uppercase;
       letter-spacing: 3px;
-      font-size: 12px;
+      font-size: .72rem;
       font-weight: 700;
     }
-
     .section-title {
-      font-size: clamp(32px, 5vw, 46px);
+      font: 600 clamp(2.1rem, 5vw, 3.5rem)/1.12 "Playfair Display", serif;
       margin: 12px 0 18px;
     }
-
-    .section-description {
-      color: var(--muted);
-      max-width: 580px;
-    }
-
-    .center {
-      text-align: center;
-    }
-
-    .center .section-description {
-      margin: auto;
-    }
-
-    /* NAVBAR */
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(248,244,237,.96);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid #e9e1d7;
-    }
-
-    .nav-inner {
-      min-height: 76px;
-      display: flex;
-      justify-content: space-between;
+    .section-description { max-width: 620px; color: var(--muted); }
+    .center { text-align: center; }
+    .center .section-description { margin-inline: auto; }
+    .btn {
+      display: inline-flex;
       align-items: center;
-    }
-
-    .logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 23px;
-      font-weight: 700;
-      color: var(--brand-dark);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      list-style: none;
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    .nav-links a:hover {
-      color: var(--brand);
-    }
-
-    .nav-cta, .btn {
-      display: inline-block;
-      padding: 13px 24px;
-      border-radius: 4px;
+      justify-content: center;
+      gap: 9px;
+      border: 1px solid var(--brand);
       background: var(--brand);
       color: white;
-      font-size: 14px;
+      border-radius: 5px;
+      padding: 13px 22px;
       font-weight: 700;
-      transition: .25s;
+      font-size: .9rem;
+      transition: .25s ease;
     }
-
-    .nav-cta:hover, .btn:hover {
-      background: var(--brand-dark);
-      transform: translateY(-2px);
-    }
-
-    .menu-toggle {
-      display: none;
-      background: none;
-      border: 0;
-      font-size: 27px;
-      cursor: pointer;
-      color: var(--dark);
-    }
-
-    /* HERO */
-    .hero {
-      min-height: 610px;
-      display: flex;
-      align-items: center;
-      color: white;
-      background:
-        linear-gradient(90deg, rgba(25,19,15,.88), rgba(25,19,15,.2)),
-        url('https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=2000&q=85')
-        center/cover;
-    }
-
-    .hero-content {
-      max-width: 680px;
-      padding: 90px 0;
-    }
-
-    .hero-tag {
-      color: #f0c09e;
-      letter-spacing: 4px;
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-    }
-
-    .hero h1 {
-      font-size: clamp(45px, 7vw, 76px);
-      margin: 22px 0;
-    }
-
-    .hero p {
-      color: #eee5dc;
-      max-width: 530px;
-      font-size: 17px;
-      margin-bottom: 32px;
-    }
-
+    .btn:hover { background: var(--brand-dark); border-color: var(--brand-dark); transform: translateY(-2px); }
     .btn-outline {
-      display: inline-block;
-      margin-left: 12px;
-      padding: 12px 22px;
-      border: 1px solid white;
-      border-radius: 4px;
-      font-size: 14px;
-    }
-
-    .btn-outline:hover {
-      background: white;
-      color: var(--dark);
-    }
-
-    /* ABOUT */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 65px;
+      display: inline-flex;
       align-items: center;
-    }
-
-    .about-image {
-      height: 460px;
-      border-radius: 6px;
-      object-fit: cover;
-    }
-
-    .about-text p {
-      color: var(--muted);
-      margin-bottom: 18px;
-    }
-
-    .about-note {
-      border-left: 3px solid var(--brand);
-      padding-left: 18px;
-      margin: 25px 0;
-      color: var(--brand-dark);
-      font-family: 'Playfair Display', serif;
-      font-size: 19px;
-      font-style: italic;
-    }
-
-    /* MENU */
-    .menu-section {
-      background: #eee7dd;
-    }
-
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 25px;
-      margin-top: 45px;
-    }
-
-    .menu-card {
-      background: white;
-      overflow: hidden;
-      border-radius: 6px;
-      transition: .3s;
-    }
-
-    .menu-card:hover {
-      transform: translateY(-7px);
-      box-shadow: 0 15px 35px rgba(0,0,0,.1);
-    }
-
-    .menu-card img {
-      height: 230px;
-    }
-
-    .menu-info {
-      padding: 23px;
-    }
-
-    .menu-info h3 {
-      font-size: 22px;
-      margin-bottom: 9px;
-    }
-
-    .menu-info p {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .menu-price {
-      display: inline-block;
-      margin-top: 15px;
-      color: var(--brand-dark);
-      font-weight: 700;
-    }
-
-    /* EXPERIENCE */
-    .experience-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 25px;
-      margin-top: 45px;
-    }
-
-    .experience-card {
-      padding: 30px 24px;
-      border: 1px solid #e5dace;
+      justify-content: center;
+      border: 1px solid rgba(255,255,255,.75);
+      color: white;
+      padding: 12px 21px;
       border-radius: 5px;
-      text-align: center;
+      transition: .25s ease;
+    }
+    .btn-outline:hover { background: white; color: var(--dark); }
+    .text-link { color: var(--brand-dark); font-weight: 700; border-bottom: 1px solid currentColor; }
+    .muted { color: var(--muted); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    /* Header */
+    .navbar {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(248,243,235,.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(80,60,45,.1);
+    }
+    .nav-inner { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .logo { font: 700 1.45rem "Playfair Display", serif; color: var(--brand-dark); white-space: nowrap; }
+    .logo span { color: var(--dark); }
+    .nav-links { display: flex; align-items: center; gap: 27px; list-style: none; font-size: .88rem; font-weight: 600; }
+    .nav-links a { transition: color .2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--brand-dark); }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .cart-nav {
+      position: relative; border: 1px solid #dfd2c4; color: var(--dark);
+      background: transparent; border-radius: 5px; padding: 10px 13px; font-weight: 700;
+    }
+    .cart-count {
+      display: inline-grid; place-items: center; min-width: 21px; height: 21px;
+      border-radius: 50%; background: var(--brand); color: white; font-size: .72rem; margin-left: 4px;
+    }
+    .menu-toggle { display: none; border: 0; background: transparent; color: var(--dark); font-size: 1.8rem; }
+    .mobile-menu-cta { display: none; }
+
+    /* Hero */
+    .hero {
+      min-height: 680px; display: flex; align-items: center; color: white;
+      background:
+        linear-gradient(90deg, rgba(24,17,13,.88) 0%, rgba(24,17,13,.63) 48%, rgba(24,17,13,.12) 100%),
+        url("https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=2000&q=85") center/cover;
+      position: relative;
+    }
+    .hero-content { max-width: 690px; padding: 100px 0; }
+    .eyebrow { color: var(--gold); letter-spacing: 4px; text-transform: uppercase; font-size: .75rem; font-weight: 700; }
+    .hero h1 { font: 600 clamp(3.1rem, 7vw, 5.8rem)/1.02 "Playfair Display", serif; margin: 22px 0; }
+    .hero p { color: #f0e7df; max-width: 550px; font-size: 1.05rem; margin-bottom: 32px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; }
+    .hero-note { margin-top: 48px; display: flex; align-items: center; gap: 12px; color: #e8d9ca; font-size: .85rem; }
+    .hero-note strong { color: white; }
+
+    /* Intro strip */
+    .info-strip { background: var(--dark); color: white; padding: 18px 0; }
+    .info-strip-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .info-bit { display: flex; align-items: center; gap: 9px; color: #e8ddd2; font-size: .88rem; }
+    .status-dot { width: 9px; height: 9px; border-radius: 50%; background: #77c487; display: inline-block; }
+    .status-dot.closed { background: #e38a72; }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+    .about-photo-wrap { position: relative; }
+    .about-image { height: 510px; border-radius: var(--radius); box-shadow: var(--shadow); }
+    .about-stamp {
+      position: absolute; right: -22px; bottom: 28px; width: 145px; height: 145px;
+      border-radius: 50%; background: var(--brand); color: white; display: grid; place-items: center;
+      text-align: center; padding: 18px; font: 600 1.1rem/1.2 "Playfair Display", serif;
+      border: 7px solid var(--cream);
+    }
+    .about-copy p { color: var(--muted); margin: 0 0 17px; }
+    .quote-line { border-left: 3px solid var(--brand); padding-left: 18px; margin: 26px 0; color: var(--brand-dark); font: italic 1.25rem "Playfair Display", serif; }
+
+    /* Menu */
+    .menu-section { background: var(--cream-deep); }
+    .menu-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin: 38px 0 26px; }
+    .menu-filters { display: flex; flex-wrap: wrap; gap: 9px; }
+    .filter-btn {
+      border: 1px solid #d5c4b4; color: var(--dark-soft); background: transparent;
+      border-radius: 30px; padding: 10px 19px; transition: .2s; font-size: .88rem; font-weight: 600;
+    }
+    .filter-btn:hover, .filter-btn.active { background: var(--dark); color: white; border-color: var(--dark); }
+    .menu-search { border: 1px solid #d5c4b4; background: rgba(255,255,255,.7); border-radius: 30px; padding: 11px 17px; min-width: min(100%, 230px); outline: none; }
+    .menu-search:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(189,120,79,.15); }
+    .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 23px; }
+    .menu-card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 8px 25px rgba(41,33,28,.06); transition: transform .25s, box-shadow .25s; }
+    .menu-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .menu-card.hidden { display: none !important; }
+    .menu-card img { height: 225px; }
+    .menu-info { padding: 21px; }
+    .menu-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .menu-info h3 { font: 600 1.35rem "Playfair Display", serif; }
+    .menu-tag { color: var(--brand-dark); background: #f5e9df; border-radius: 20px; padding: 4px 9px; font-size: .68rem; font-weight: 700; }
+    .menu-info p { color: var(--muted); font-size: .87rem; margin: 9px 0 17px; min-height: 48px; }
+    .menu-bottom { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .menu-price { font-weight: 700; color: var(--brand-dark); font-size: 1.05rem; }
+    .add-cart { border: 0; border-radius: 5px; padding: 10px 13px; background: var(--dark); color: white; font-size: .82rem; font-weight: 700; transition: .2s; }
+    .add-cart:hover { background: var(--brand-dark); }
+    .no-results { display: none; padding: 35px; text-align: center; color: var(--muted); background: white; border-radius: 10px; }
+    .no-results.show { display: block; }
+
+    /* Cart */
+    .cart-section { padding: 55px 0; background: #f3ece3; }
+    .cart-box { max-width: 850px; margin: auto; background: white; border-radius: 12px; padding: 27px; box-shadow: 0 10px 35px rgba(41,33,28,.07); }
+    .cart-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 15px; }
+    .cart-heading h3 { font: 600 1.6rem "Playfair Display", serif; }
+    .cart-empty { color: var(--muted); padding: 16px 0; }
+    .cart-row { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 15px; padding: 14px 0; border-bottom: 1px solid #eee7df; }
+    .cart-product-name { font-weight: 700; }
+    .cart-product-price { color: var(--muted); font-size: .86rem; }
+    .qty-controls { display: flex; align-items: center; gap: 9px; }
+    .qty-controls button { width: 29px; height: 29px; border: 1px solid #dfd2c4; border-radius: 50%; background: var(--cream); color: var(--dark); font-weight: 700; }
+    .remove-item { border: 0; background: transparent; color: #a04d3d; font-size: .8rem; text-decoration: underline; }
+    .cart-footer { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 22px; }
+    .cart-total { font-size: 1.35rem; font-weight: 700; }
+    .cart-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-secondary { background: transparent; color: var(--dark); border: 1px solid #d8c8b9; border-radius: 5px; padding: 12px 17px; font-weight: 700; }
+
+    /* Experience */
+    .experience-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 43px; }
+    .experience-card { padding: 33px 25px; border: 1px solid #e5dace; border-radius: 10px; text-align: center; transition: .25s; }
+    .experience-card:hover { background: white; transform: translateY(-5px); box-shadow: var(--shadow); }
+    .experience-icon { font-size: 2.1rem; margin-bottom: 14px; }
+    .experience-card h3 { font: 600 1.35rem "Playfair Display", serif; margin-bottom: 9px; }
+    .experience-card p { color: var(--muted); font-size: .9rem; }
+
+    /* Gallery */
+    .gallery-section { background: #eae0d4; }
+    .gallery-grid { display: grid; grid-template-columns: 1.25fr 1fr 1fr; grid-auto-rows: 220px; gap: 14px; margin-top: 38px; }
+    .gallery-item { border: 0; padding: 0; overflow: hidden; border-radius: 9px; background: #ddd; position: relative; }
+    .gallery-item:first-child { grid-row: span 2; }
+    .gallery-item img { height: 100%; transition: transform .5s; }
+    .gallery-item:hover img { transform: scale(1.06); }
+    .gallery-item::after { content: "View photo ↗"; position: absolute; inset: auto 12px 12px auto; background: rgba(32,24,19,.75); color: white; padding: 7px 11px; border-radius: 4px; font-size: .75rem; opacity: 0; transition: .2s; }
+    .gallery-item:hover::after, .gallery-item:focus-visible::after { opacity: 1; }
+
+    /* Reviews */
+    .reviews { background: var(--dark); color: white; }
+    .reviews .section-label { color: var(--gold); }
+    .reviews .section-description { color: #c9bbb0; }
+    .review-slider { max-width: 760px; margin: 42px auto 0; }
+    .review-card { display: none; padding: 38px; text-align: center; border: 1px solid #51463e; border-radius: 12px; background: rgba(255,255,255,.025); }
+    .review-card.active { display: block; animation: fadeIn .35s ease; }
+    .stars { color: var(--gold); letter-spacing: 4px; margin-bottom: 16px; }
+    .review-card blockquote { font: 500 clamp(1.2rem, 3vw, 1.7rem)/1.5 "Playfair Display", serif; color: #f0e7df; }
+    .review-card .review-author { margin-top: 20px; color: var(--gold); font-weight: 700; font-size: .85rem; }
+    .review-controls { display: flex; justify-content: center; align-items: center; gap: 15px; margin-top: 20px; }
+    .review-controls button { border: 1px solid #77665a; color: white; background: transparent; width: 39px; height: 39px; border-radius: 50%; }
+    .review-dots { display: flex; gap: 7px; }
+    .review-dot { width: 7px; height: 7px; border-radius: 50%; background: #77665a; }
+    .review-dot.active { background: var(--gold); }
+
+    /* Contact */
+    .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 55px; align-items: center; margin-top: 40px; }
+    .contact-item { margin-bottom: 23px; }
+    .contact-item h3 { font: 600 1.2rem "Playfair Display", serif; margin-bottom: 4px; }
+    .contact-item p, .contact-item a { color: var(--muted); }
+    .contact-item a:hover { color: var(--brand-dark); }
+    .contact-image { height: 430px; border-radius: 12px; box-shadow: var(--shadow); }
+    .contact-note { padding: 14px 16px; background: #f0e5d9; border-left: 3px solid var(--brand); color: var(--muted); font-size: .82rem; margin: 15px 0 24px; }
+
+    /* Footer */
+    footer { background: #201914; color: white; padding: 60px 0 22px; }
+    .footer-grid { display: grid; grid-template-columns: 1.7fr 1fr 1fr; gap: 40px; padding-bottom: 38px; }
+    .footer-brand { color: var(--gold); font: 700 1.7rem "Playfair Display", serif; margin-bottom: 12px; }
+    footer p, footer a { color: #c5b9ae; font-size: .88rem; }
+    footer h3 { font: 600 1.2rem "Playfair Display", serif; margin-bottom: 14px; }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 9px; }
+    .footer-links a:hover { color: var(--gold); }
+    .copyright { border-top: 1px solid #453a32; padding-top: 20px; text-align: center; color: #a99c91; font-size: .78rem; }
+
+    /* Floating actions */
+    .floating-actions { position: fixed; right: 20px; bottom: 20px; z-index: 900; display: flex; flex-direction: column; gap: 10px; align-items: flex-end; }
+    .whatsapp-float { background: #238b52; color: white; padding: 12px 17px; border-radius: 40px; box-shadow: 0 7px 22px rgba(0,0,0,.2); font-weight: 700; font-size: .85rem; }
+    .top-button { display: none; border: 0; background: var(--dark); color: white; width: 42px; height: 42px; border-radius: 50%; font-size: 1.2rem; box-shadow: 0 5px 15px rgba(0,0,0,.2); }
+    .top-button.show { display: block; }
+
+    /* Modals */
+    .modal { display: none; position: fixed; inset: 0; z-index: 2000; background: rgba(20,15,12,.75); padding: 20px; align-items: center; justify-content: center; }
+    .modal.open { display: flex; }
+    .modal-panel { position: relative; width: min(480px, 100%); max-height: 90vh; overflow-y: auto; background: var(--cream); border-radius: 12px; padding: 32px; box-shadow: var(--shadow); }
+    .modal-panel h2 { font: 600 2rem "Playfair Display", serif; margin-bottom: 7px; }
+    .modal-panel > p { color: var(--muted); margin-bottom: 20px; font-size: .9rem; }
+    .modal-close { position: absolute; top: 13px; right: 15px; border: 0; background: transparent; font-size: 1.5rem; color: var(--dark); }
+    .form-field { margin-bottom: 14px; }
+    .form-field label { display: block; font-weight: 700; font-size: .82rem; margin-bottom: 5px; }
+    .form-field input, .form-field select, .form-field textarea { width: 100%; border: 1px solid #d8c8b9; border-radius: 5px; padding: 12px; background: white; color: var(--dark); outline: none; }
+    .form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(189,120,79,.13); }
+    .modal-panel form .btn { width: 100%; }
+    .form-message { margin-top: 13px; color: var(--green); font-size: .85rem; }
+    .lightbox-panel { width: min(900px, 100%); padding: 10px; background: #17120f; }
+    .lightbox-panel img { max-height: 78vh; object-fit: contain; border-radius: 7px; }
+    .lightbox-panel .modal-close { color: white; top: 15px; right: 18px; background: rgba(0,0,0,.5); width: 38px; height: 38px; border-radius: 50%; }
+
+    /* Motion */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
     }
 
-    .experience-icon {
-      font-size: 34px;
-      margin-bottom: 15px;
+    /* Responsive */
+    @media (max-width: 900px) {
+      .nav-links { gap: 15px; font-size: .82rem; }
+      .nav-actions .nav-cta { display: none; }
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { gap: 40px; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-item:first-child { grid-row: auto; }
     }
-
-    .experience-card h3 {
-      font-size: 21px;
-      margin-bottom: 10px;
-    }
-
-    .experience-card p {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    /* REVIEWS */
-    .reviews {
-      background: var(--dark);
-      color: white;
-    }
-
-    .reviews .section-description {
-      color: #c8bdb3;
-    }
-
-    .review-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 25px;
-      margin-top: 40px;
-    }
-
-    .review-card {
-      padding: 30px;
-      border: 1px solid #51463e;
-      border-radius: 5px;
-    }
-
-    .stars {
-      color: #e9b67d;
-      letter-spacing: 3px;
-      margin-bottom: 15px;
-    }
-
-    .review-card p {
-      color: #e2d8ce;
-      margin-bottom: 18px;
-    }
-
-    .review-card h4 {
-      color: #e9b67d;
-      font-size: 14px;
-    }
-
-    /* CONTACT */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 50px;
-      margin-top: 40px;
-    }
-
-    .contact-item {
-      margin-bottom: 25px;
-    }
-
-    .contact-item h3 {
-      font-size: 19px;
-      margin-bottom: 5px;
-    }
-
-    .contact-item p, .contact-item a {
-      color: var(--muted);
-    }
-
-    .contact-image {
-      height: 380px;
-      border-radius: 6px;
-    }
-
-    .contact-item a:hover {
-      color: var(--brand);
-    }
-
-    /* FOOTER */
-    footer {
-      background: #201b17;
-      color: white;
-      padding: 55px 0 20px;
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 2fr 1fr 1fr;
-      gap: 40px;
-      padding-bottom: 35px;
-    }
-
-    .footer-brand {
-      font-family: 'Playfair Display', serif;
-      color: #e9b67d;
-      font-size: 25px;
-      margin-bottom: 15px;
-    }
-
-    footer p, footer a {
-      color: #c5b9ae;
-      font-size: 14px;
-    }
-
-    footer h3 {
-      margin-bottom: 15px;
-      font-size: 19px;
-    }
-
-    .footer-links {
-      list-style: none;
-    }
-
-    .footer-links li {
-      margin-bottom: 9px;
-    }
-
-    .footer-links a:hover {
-      color: #e9b67d;
-    }
-
-    .copyright {
-      border-top: 1px solid #453a32;
-      padding-top: 20px;
-      text-align: center;
-      font-size: 13px;
-      color: #a99c91;
-    }
-
-    .whatsapp {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
-      z-index: 200;
-      background: #168c51;
-      color: white;
-      padding: 13px 19px;
-      border-radius: 50px;
-      font-weight: 700;
-      box-shadow: 0 5px 20px rgba(0,0,0,.2);
-    }
-
-    /* MOBILE */
-    @media (max-width: 768px) {
-      .menu-toggle {
-        display: block;
-      }
-
+    @media (max-width: 700px) {
+      .section { padding: 70px 0; }
+      .nav-inner { min-height: 70px; }
+      .menu-toggle { display: block; }
       .nav-links {
-        display: none;
-        position: absolute;
-        top: 76px;
-        left: 0;
-        width: 100%;
-        padding: 25px;
-        background: var(--cream);
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 20px;
-        border-bottom: 1px solid #e9e1d7;
+        display: none; position: absolute; top: 70px; left: 0; right: 0;
+        background: var(--cream); padding: 22px 5%; flex-direction: column; align-items: flex-start;
+        border-bottom: 1px solid #e3d8cc; box-shadow: 0 12px 22px rgba(0,0,0,.08);
       }
-
-      .nav-links.active {
-        display: flex;
-      }
-
-      .nav-cta {
-        display: none;
-      }
-
-      .hero {
-        min-height: 540px;
-      }
-
-      .hero h1 {
-        font-size: 48px;
-      }
-
-      .btn-outline {
-        margin: 12px 0 0;
-      }
-
-      .section {
-        padding: 65px 0;
-      }
-
-      .about-grid, .contact-grid {
-        grid-template-columns: 1fr;
-        gap: 30px;
-      }
-
-      .about-image {
-        height: 330px;
-      }
-
-      .menu-grid, .experience-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .review-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .footer-grid {
-        grid-template-columns: 1fr;
-        gap: 25px;
-      }
-
-      .contact-image {
-        height: 280px;
-      }
+      .nav-links.open { display: flex; }
+      .nav-actions { margin-left: auto; }
+      .cart-nav { padding: 8px 10px; font-size: .8rem; }
+      .hero { min-height: 590px; background-position: 58% center; }
+      .hero-content { padding: 80px 0; }
+      .hero h1 { font-size: clamp(3rem, 13vw, 4.6rem); }
+      .hero p { font-size: .96rem; }
+      .info-strip-inner { justify-content: center; }
+      .info-bit { font-size: .8rem; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 35px; }
+      .about-image { height: 350px; }
+      .about-stamp { width: 112px; height: 112px; right: -8px; font-size: .9rem; }
+      .menu-grid, .experience-grid { grid-template-columns: 1fr; }
+      .menu-card img { height: 235px; }
+      .menu-toolbar { align-items: stretch; }
+      .menu-search { width: 100%; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 160px; }
+      .review-card { padding: 27px 19px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 25px; }
+      .contact-image { height: 300px; }
+      .cart-box { padding: 20px; }
+      .cart-row { grid-template-columns: 1fr auto; }
+      .cart-row .remove-item { grid-column: 1 / -1; justify-self: start; }
+      .cart-footer { align-items: flex-start; }
+      .cart-actions { width: 100%; }
+      .cart-actions .btn, .cart-actions .btn-secondary { flex: 1; }
+      .floating-actions { right: 12px; bottom: 12px; }
     }
   </style>
 </head>
 
 <body>
+  <!--
+    PROJECT NOTE:
+    The Copper Kettle Café is currently a concept/demo website.
+    Before presenting it as a real client website, obtain the business owner's permission
+    and replace sample details, prices, hours, phone number and testimonials with verified information.
+  -->
 
-  <!-- NAVBAR -->
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="#home" class="logo">The Copper Kettle.</a>
+      <a class="logo" href="#home">The Copper <span>Kettle.</span></a>
 
-      <button class="menu-toggle" id="menuToggle"
-        aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
 
       <ul class="nav-links" id="navLinks">
         <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#menu">Our Menu</a></li>
+        <li><a href="#about">Our Story</a></li>
+        <li><a href="#menu">Menu</a></li>
         <li><a href="#experience">Experience</a></li>
+        <li><a href="#gallery">Gallery</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
 
-      <a href="#contact" class="nav-cta">Visit Us</a>
+      <div class="nav-actions">
+        <button class="cart-nav" id="cartJump" type="button">Cart <span class="cart-count" id="cartCount">0</span></button>
+        <a href="#contact" class="btn nav-cta">Visit Us</a>
+      </div>
     </div>
   </header>
 
   <main>
-    <!-- HERO -->
     <section class="hero" id="home">
       <div class="container">
         <div class="hero-content">
-          <span class="hero-tag">Coffee • Conversations • Comfort</span>
-          <h1>Good Coffee.<br>Great Moments.</h1>
-          <p>
-            Discover your new favourite corner for handcrafted coffee,
-            delicious food and beautiful conversations.
-          </p>
-          <a href="#menu" class="btn">Explore Our Menu</a>
-          <a href="#about" class="btn-outline">Discover Our Story</a>
+          <span class="eyebrow">Coffee · Conversations · Comfort</span>
+          <h1>Make room for<br>something lovely.</h1>
+          <p>Thoughtfully brewed coffee, comforting café favourites and a warm little corner to slow down and enjoy the moment.</p>
+          <div class="hero-actions">
+            <a href="#menu" class="btn">Explore the Menu ↗</a>
+            <button class="btn-outline" type="button" data-open-booking>Reserve a Table</button>
+          </div>
+          <div class="hero-note"><span>✦</span><span><strong>A little pause in your day.</strong> Made better with coffee.</span></div>
         </div>
       </div>
     </section>
 
-    <!-- ABOUT -->
+    <div class="info-strip">
+      <div class="container info-strip-inner">
+        <div class="info-bit"><span class="status-dot" id="statusDot"></span><span id="openStatus">Checking today's hours…</span></div>
+        <div class="info-bit">⌖ <span>Pune, Maharashtra</span></div>
+        <div class="info-bit">☕ <span>Freshly brewed, thoughtfully served</span></div>
+      </div>
+    </div>
+
     <section class="section" id="about">
       <div class="container about-grid">
-        <img class="about-image"
-          src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1000&q=85"
-          alt="Freshly prepared coffee at a cafe">
-
-        <div class="about-text">
-          <span class="section-label">Our Story</span>
-          <h2 class="section-title">A Little Coffee.<br>A Lot of Love.</h2>
-          <p>
-            Welcome to The Copper Kettle Café, a place imagined around
-            great coffee, comforting flavours and meaningful moments.
-          </p>
-          <p>
-            From the first morning espresso to a relaxed evening
-            conversation, we believe every visit should feel special.
-            Our focus is on quality ingredients, thoughtful preparation
-            and warm hospitality.
-          </p>
-          <div class="about-note">
-            "Where every cup has a story and every visit feels like home."
-          </div>
-          <a href="#contact" class="btn">Find Our Café</a>
+        <div class="about-photo-wrap reveal">
+          <img class="about-image" src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1100&q=85" alt="Barista preparing fresh coffee">
+          <div class="about-stamp">Good days<br>start here</div>
+        </div>
+        <div class="about-copy reveal">
+          <span class="section-label">A little about us</span>
+          <h2 class="section-title">A little coffee.<br>A lot of feeling.</h2>
+          <p>Welcome to The Copper Kettle Café, a café concept built around thoughtful coffee, comforting flavours and meaningful moments.</p>
+          <p>Whether it's your first coffee of the day, a catch-up with friends or a quiet afternoon treat, our idea is simple: make every visit feel warm, relaxed and memorable.</p>
+          <div class="quote-line">“Where every cup has a story and every visit feels like a pause worth taking.”</div>
+          <a href="#experience" class="text-link">Discover the café experience ↗</a>
         </div>
       </div>
     </section>
 
-    <!-- MENU -->
     <section class="section menu-section" id="menu">
       <div class="container">
-        <div class="center">
-          <span class="section-label">Made With Love</span>
-          <h2 class="section-title">Our Signature Menu</h2>
-          <p class="section-description">
-            A sample selection of café favourites, made for your
-            coffee breaks, brunch dates and sweet cravings.
-          </p>
+        <div class="center reveal">
+          <span class="section-label">Made for your cravings</span>
+          <h2 class="section-title">A menu to fall for.</h2>
+          <p class="section-description">Explore a few café favourites. These are sample menu items and prices for this website concept.</p>
         </div>
 
-        <div class="menu-grid">
-          <article class="menu-card">
-            <img
-              src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=85"
-              alt="Fresh espresso coffee">
+        <div class="menu-toolbar reveal">
+          <div class="menu-filters" role="group" aria-label="Filter menu">
+            <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-btn" type="button" data-filter="coffee" aria-pressed="false">Coffee</button>
+            <button class="filter-btn" type="button" data-filter="food" aria-pressed="false">Food</button>
+            <button class="filter-btn" type="button" data-filter="dessert" aria-pressed="false">Desserts</button>
+          </div>
+          <label class="sr-only" for="menuSearch">Search menu</label>
+          <input class="menu-search" id="menuSearch" type="search" placeholder="Search the menu…">
+        </div>
+
+        <div class="menu-grid" id="menuGrid">
+          <article class="menu-card reveal" data-category="coffee" data-name="Iced Caramel Latte">
+            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=900&q=85" alt="Iced caramel latte">
             <div class="menu-info">
-              <h3>Classic Cappuccino</h3>
-              <p>Rich espresso blended with silky steamed milk and delicate foam.</p>
-              <span class="menu-price">Special Price: ₹149</span>
+              <div class="menu-meta"><h3>Iced Caramel Latte</h3><span class="menu-tag">Bestseller</span></div>
+              <p>Espresso, chilled milk and a delicate caramel finish.</p>
+              <div class="menu-bottom"><span class="menu-price">₹189</span><button class="add-cart" type="button" data-name="Iced Caramel Latte" data-price="189">Add to cart +</button></div>
             </div>
           </article>
 
-          <article class="menu-card">
-            <img
-              src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=85"
-              alt="Fresh buttery croissant">
+          <article class="menu-card reveal" data-category="coffee" data-name="Classic Cappuccino">
+            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=85" alt="Classic cappuccino">
             <div class="menu-info">
-              <h3>Butter Croissant</h3>
-              <p>Golden, flaky and buttery pastry for the perfect morning treat.</p>
-              <span class="menu-price">Special Price: ₹129</span>
+              <div class="menu-meta"><h3>Classic Cappuccino</h3><span class="menu-tag">Classic</span></div>
+              <p>Rich espresso topped with silky steamed milk foam.</p>
+              <div class="menu-bottom"><span class="menu-price">₹149</span><button class="add-cart" type="button" data-name="Classic Cappuccino" data-price="149">Add to cart +</button></div>
             </div>
           </article>
 
-          <article class="menu-card">
-            <img
-              src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85"
-              alt="Cafe coffee and breakfast">
+          <article class="menu-card reveal" data-category="food" data-name="Butter Croissant">
+            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=85" alt="Fresh butter croissant">
             <div class="menu-info">
-              <h3>Signature Coffee</h3>
-              <p>Aromatic specialty coffee crafted for a memorable experience.</p>
-              <span class="menu-price">Special Price: ₹179</span>
+              <div class="menu-meta"><h3>Butter Croissant</h3><span class="menu-tag">Fresh bake</span></div>
+              <p>Golden, flaky and buttery — lovely with your coffee.</p>
+              <div class="menu-bottom"><span class="menu-price">₹129</span><button class="add-cart" type="button" data-name="Butter Croissant" data-price="129">Add to cart +</button></div>
             </div>
           </article>
+
+          <article class="menu-card reveal" data-category="food" data-name="Avocado Toast">
+            <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=900&q=85" alt="Avocado toast">
+            <div class="menu-info">
+              <div class="menu-meta"><h3>Avocado Toast</h3><span class="menu-tag">Brunch</span></div>
+              <p>Toasted sourdough with a fresh, creamy topping.</p>
+              <div class="menu-bottom"><span class="menu-price">₹229</span><button class="add-cart" type="button" data-name="Avocado Toast" data-price="229">Add to cart +</button></div>
+            </div>
+          </article>
+
+          <article class="menu-card reveal" data-category="dessert" data-name="Chocolate Brownie">
+            <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=900&q=85" alt="Chocolate brownie">
+            <div class="menu-info">
+              <div class="menu-meta"><h3>Chocolate Brownie</h3><span class="menu-tag">Sweet treat</span></div>
+              <p>A rich chocolate brownie with a soft, fudgy centre.</p>
+              <div class="menu-bottom"><span class="menu-price">₹149</span><button class="add-cart" type="button" data-name="Chocolate Brownie" data-price="149">Add to cart +</button></div>
+            </div>
+          </article>
+
+          <article class="menu-card reveal" data-category="dessert" data-name="Pancake Stack">
+            <img src="https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=900&q=85" alt="Pancake stack">
+            <div class="menu-info">
+              <div class="menu-meta"><h3>Pancake Stack</h3><span class="menu-tag">Favourite</span></div>
+              <p>Fluffy pancakes with a sweet and buttery finish.</p>
+              <div class="menu-bottom"><span class="menu-price">₹199</span><button class="add-cart" type="button" data-name="Pancake Stack" data-price="199">Add to cart +</button></div>
+            </div>
+          </article>
+        </div>
+        <div class="no-results" id="noResults">No menu items match your search. Try another name or category.</div>
+      </div>
+    </section>
+
+    <section class="cart-section" id="cartSection">
+      <div class="container">
+        <div class="cart-box reveal">
+          <div class="cart-heading">
+            <h3>Your café order</h3>
+            <span class="muted" id="cartSummary">0 items</span>
+          </div>
+          <div id="cartItems" aria-live="polite"><p class="cart-empty">Your cart is empty. Add something delicious from the menu.</p></div>
+          <div class="cart-footer">
+            <div class="cart-total">Total: ₹<span id="cartTotal">0</span></div>
+            <div class="cart-actions">
+              <button class="btn-secondary" id="clearCart" type="button">Clear cart</button>
+              <button class="btn" id="orderWhatsApp" type="button">Continue on WhatsApp ↗</button>
+            </div>
+          </div>
+          <p class="muted" style="font-size:.76rem;margin-top:13px;">Demo ordering: WhatsApp opens a pre-filled message. No payment is collected and no order is confirmed until the business replies.</p>
         </div>
       </div>
     </section>
 
-    <!-- EXPERIENCE -->
     <section class="section" id="experience">
       <div class="container">
-        <div class="center">
-          <span class="section-label">More Than Just Coffee</span>
-          <h2 class="section-title">The Café Experience</h2>
-          <p class="section-description">
-            A welcoming place for all your favourite moments.
-          </p>
+        <div class="center reveal">
+          <span class="section-label">More than just coffee</span>
+          <h2 class="section-title">Stay for the feeling.</h2>
+          <p class="section-description">A welcoming place for your everyday little moments.</p>
         </div>
-
         <div class="experience-grid">
-          <article class="experience-card">
-            <div class="experience-icon">☕</div>
-            <h3>Freshly Brewed</h3>
-            <p>Enjoy carefully prepared coffee and comforting flavours.</p>
-          </article>
-
-          <article class="experience-card">
-            <div class="experience-icon">♡</div>
-            <h3>Cozy Atmosphere</h3>
-            <p>Relax, unwind and enjoy a welcoming café environment.</p>
-          </article>
-
-          <article class="experience-card">
-            <div class="experience-icon">✦</div>
-            <h3>Made For Moments</h3>
-            <p>Perfect for conversations, catch-ups and little celebrations.</p>
-          </article>
+          <article class="experience-card reveal"><div class="experience-icon">☕</div><h3>Thoughtful brews</h3><p>Good coffee, carefully prepared and served just the way a coffee break should be.</p></article>
+          <article class="experience-card reveal"><div class="experience-icon">♡</div><h3>A cosy corner</h3><p>A relaxed setting for catching up, unwinding or enjoying a little time to yourself.</p></article>
+          <article class="experience-card reveal"><div class="experience-icon">✦</div><h3>Little celebrations</h3><p>Make room for conversations, weekend treats and moments worth remembering.</p></article>
         </div>
       </div>
     </section>
 
-    <!-- REVIEWS -->
+    <section class="section gallery-section" id="gallery">
+      <div class="container">
+        <div class="center reveal">
+          <span class="section-label">A peek inside</span>
+          <h2 class="section-title">The café, in moments.</h2>
+          <p class="section-description">A visual moodboard for the Copper Kettle café concept.</p>
+        </div>
+        <div class="gallery-grid">
+          <button class="gallery-item reveal" type="button" data-image="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1600&q=90" aria-label="Open café interior photo"><img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=900&q=85" alt="Warm café interior"></button>
+          <button class="gallery-item reveal" type="button" data-image="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1600&q=90" aria-label="Open coffee photo"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=85" alt="Coffee preparation"></button>
+          <button class="gallery-item reveal" type="button" data-image="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1600&q=90" aria-label="Open café seating photo"><img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=85" alt="Café seating"></button>
+          <button class="gallery-item reveal" type="button" data-image="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1600&q=90" aria-label="Open latte photo"><img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=900&q=85" alt="Latte art"></button>
+          <button class="gallery-item reveal" type="button" data-image="https://images.unsplash.com/photo-1493857671505-72967e2e2760?auto=format&fit=crop&w=1600&q=90" aria-label="Open coffee shop photo"><img src="https://images.unsplash.com/photo-1493857671505-72967e2e2760?auto=format&fit=crop&w=900&q=85" alt="Coffee shop details"></button>
+        </div>
+      </div>
+    </section>
+
     <section class="section reviews" id="reviews">
       <div class="container">
-        <div class="center">
-          <span class="section-label">Guest Love</span>
-          <h2 class="section-title">Moments Worth Sharing</h2>
-          <p class="section-description">
-            Sample testimonial layouts. Replace these with genuine
-            customer feedback before publishing for a real business.
-          </p>
+        <div class="center reveal">
+          <span class="section-label">Kind words</span>
+          <h2 class="section-title">A little love goes a long way.</h2>
+          <p class="section-description">Sample review cards for layout demonstration. Replace with genuine customer feedback before presenting this as a real business.</p>
         </div>
-
-        <div class="review-grid">
-          <article class="review-card">
-            <div class="stars">★★★★★</div>
-            <p>
-              "A lovely place to enjoy coffee, unwind and spend
-              quality time with friends."
-            </p>
-            <h4>Customer Review</h4>
-          </article>
-
-          <article class="review-card">
-            <div class="stars">★★★★★</div>
-            <p>
-              "The perfect café atmosphere for a relaxed morning
-              and a delicious coffee break."
-            </p>
-            <h4>Customer Review</h4>
-          </article>
+        <div class="review-slider reveal">
+          <article class="review-card active"><div class="stars">★★★★★</div><blockquote>“A lovely little place to slow down, enjoy a coffee and catch up with friends.”</blockquote><div class="review-author">Sample testimonial · 1 of 3</div></article>
+          <article class="review-card"><div class="stars">★★★★★</div><blockquote>“The kind of cosy café you want to return to for another cup and another conversation.”</blockquote><div class="review-author">Sample testimonial · 2 of 3</div></article>
+          <article class="review-card"><div class="stars">★★★★★</div><blockquote>“A relaxed café mood, comforting bites and a lovely setting for a coffee break.”</blockquote><div class="review-author">Sample testimonial · 3 of 3</div></article>
+          <div class="review-controls">
+            <button type="button" id="reviewPrev" aria-label="Previous review">←</button>
+            <div class="review-dots" id="reviewDots" aria-label="Review slide indicators"></div>
+            <button type="button" id="reviewNext" aria-label="Next review">→</button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- CONTACT -->
     <section class="section" id="contact">
       <div class="container">
-        <div class="center">
-          <span class="section-label">Come Say Hello</span>
-          <h2 class="section-title">Your Table Is Waiting.</h2>
-          <p class="section-description">
-            Plan your visit and enjoy a little moment of happiness.
-          </p>
+        <div class="center reveal">
+          <span class="section-label">Come say hello</span>
+          <h2 class="section-title">Your coffee break awaits.</h2>
+          <p class="section-description">Use the sample contact details below as placeholders until a real business confirms its information.</p>
         </div>
-
         <div class="contact-grid">
-          <div>
-            <div class="contact-item">
-              <h3>Our Location</h3>
-              <p>[café corner, New Sangvi, Pimpri], Pune, Maharashtra</p>
-            </div>
-
-            <div class="contact-item">
-              <h3>Call Us</h3>
-              <a href="tel:+917276873119">[+917276873119]</a>
-            </div>
-
-            <div class="contact-item">
-              <h3>Opening Hours</h3>
-              <p>[9:00 AM - 9:00 PM]</p>
-            </div>
-
-            <div class="contact-item">
-              <h3>Email</h3>
-              <a href="mailto:hello@example.com">[vikasdhanavade2141@gmail.com]</a>
-            </div>
-
-            <a href="#home" class="btn">Back to Top</a>
+          <div class="reveal">
+            <div class="contact-item"><h3>Find us</h3><p>[Add verified café address], Pune, Maharashtra</p></div>
+            <div class="contact-item"><h3>Call the café</h3><a href="tel:+910000000000">[Add verified business phone]</a></div>
+            <div class="contact-item"><h3>Opening hours</h3><p>Sample hours: 9:00 AM – 9:00 PM</p></div>
+            <div class="contact-item"><h3>Email</h3><a href="mailto:hello@example.com">[Add verified business email]</a></div>
+            <div class="contact-note">This is a concept website. Replace all placeholder contact details, hours and sample prices with information approved by the actual business.</div>
+            <button class="btn" type="button" data-open-booking>Request a table ↗</button>
           </div>
-
-          <img class="contact-image"
-            src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1000&q=85"
-            alt="Warm and inviting cafe interior">
+          <div class="reveal">
+            <img class="contact-image" src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1100&q=85" alt="Inviting café seating and counter">
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- FOOTER -->
   <footer>
     <div class="container">
       <div class="footer-grid">
-        <div>
-          <div class="footer-brand">The Copper Kettle Café.</div>
-          <p>
-            Good coffee, beautiful conversations and memorable moments.
-            Your little escape from the everyday.
-          </p>
-        </div>
-
-        <div>
-          <h3>Quick Links</h3>
-          <ul class="footer-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#menu">Our Menu</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h3>Get In Touch</h3>
-          <p>Pune, Maharashtra, India</p>
-          <p>Phone: [+91 7276873119]</p>
-          <p>Email: [vikasdhanavade2141@gmail.com]</p>
-        </div>
+        <div><div class="footer-brand">The Copper Kettle.</div><p>A café concept celebrating good coffee, comforting flavours and meaningful moments.</p></div>
+        <div><h3>Explore</h3><ul class="footer-links"><li><a href="#home">Home</a></li><li><a href="#about">Our Story</a></li><li><a href="#menu">Menu</a></li><li><a href="#gallery">Gallery</a></li></ul></div>
+        <div><h3>Say hello</h3><p>Pune, Maharashtra, India</p><p><a href="#contact">Business contact details to be added</a></p><p><a href="#contact">Opening hours to be confirmed</a></p></div>
       </div>
-
-      <div class="copyright">
-        © <span id="year"></span> The Copper Kettle Café.
-        All Rights Reserved.
-        <br>
-        Website crafted by Vikas | ApnoAI Intern
-      </div>
+      <div class="copyright">© <span id="year"></span> The Copper Kettle Café · Concept website crafted by Vikas for the ApnoAI internship project.</div>
     </div>
   </footer>
 
-  <!-- WHATSAPP BUTTON: Replace number before publishing -->
-  <a class="whatsapp"
-     href="https://wa.me/917276873119"
-     target="_blank"
-     rel="noopener noreferrer"
-     aria-label="Contact us on WhatsApp">
-    WhatsApp ↗
-  </a>
+  <div class="floating-actions">
+    <button class="top-button" id="backToTop" type="button" aria-label="Back to top">↑</button>
+    <a class="whatsapp-float" id="floatingWhatsApp" href="#" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+  </div>
+
+  <!-- Reservation modal -->
+  <div class="modal" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+    <div class="modal-panel">
+      <button class="modal-close" type="button" data-close-modal aria-label="Close reservation form">×</button>
+      <h2 id="bookingTitle">Reserve a table</h2>
+      <p>Send a reservation request to the café. Your booking is not confirmed until the café replies.</p>
+      <form id="bookingForm">
+        <div class="form-field"><label for="bookingName">Your name</label><input id="bookingName" name="name" required maxlength="70" autocomplete="name" placeholder="Enter your name"></div>
+        <div class="form-field"><label for="bookingPhone">Phone number</label><input id="bookingPhone" name="phone" type="tel" required maxlength="18" autocomplete="tel" placeholder="Enter your phone number"></div>
+        <div class="form-field"><label for="bookingDate">Date</label><input id="bookingDate" name="date" type="date" required></div>
+        <div class="form-field"><label for="bookingTime">Preferred time</label><select id="bookingTime" name="time" required><option value="">Choose a time</option><option>9:00 AM</option><option>10:00 AM</option><option>11:00 AM</option><option>12:00 PM</option><option>1:00 PM</option><option>2:00 PM</option><option>3:00 PM</option><option>4:00 PM</option><option>5:00 PM</option><option>6:00 PM</option><option>7:00 PM</option><option>8:00 PM</option></select></div>
+        <div class="form-field"><label for="bookingGuests">Number of guests</label><select id="bookingGuests" name="guests" required><option value="">Choose guests</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6+</option></select></div>
+        <button class="btn" type="submit">Send request on WhatsApp ↗</button>
+        <p class="form-message" id="bookingMessage" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Gallery lightbox -->
+  <div class="modal" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Gallery image viewer">
+    <div class="modal-panel lightbox-panel">
+      <button class="modal-close" type="button" data-close-modal aria-label="Close image">×</button>
+      <img id="lightboxImage" src="" alt="Expanded café gallery photograph">
+    </div>
+  </div>
 
   <script>
-    const menuToggle = document.getElementById('menuToggle');
-    const navLinks = document.getElementById('navLinks');
+    /* =========================================================
+       BUSINESS SETTINGS — UPDATE THESE BEFORE USING FOR A CLIENT
+       WhatsApp number must include country code, digits only.
+       Example India: 919876543210
+    ========================================================= */
+    const BUSINESS = {
+      whatsapp: "91XXXXXXXXXX", // Replace with the real business WhatsApp number
+      openingHour: 9,            // 9 AM
+      closingHour: 21,           // 9 PM (24-hour format)
+      timezoneNote: "Local device time"
+    };
 
-    menuToggle.addEventListener('click', () => {
-      const isOpen = navLinks.classList.toggle('active');
-      menuToggle.setAttribute('aria-expanded', isOpen);
-      menuToggle.textContent = isOpen ? '✕' : '☰';
+    // Set the copyright year.
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Mobile navigation.
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+      menuToggle.textContent = isOpen ? "×" : "☰";
     });
 
-    document.querySelectorAll('.nav-links a').forEach(link => {
-      link.addEventListener('click', () => {
-        navLinks.classList.remove('active');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.textContent = '☰';
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
       });
     });
 
-    document.getElementById('year').textContent =
-      new Date().getFullYear();
-  </script>
+    // Active navigation link as the visitor scrolls.
+    const pageSections = document.querySelectorAll("main section[id]");
+    const navAnchors = document.querySelectorAll(".nav-links a");
+    const navObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navAnchors.forEach(anchor => {
+            anchor.classList.toggle("active", anchor.getAttribute("href") === "#" + entry.target.id);
+          });
+        }
+      });
+    }, { rootMargin: "-35% 0px -55% 0px" });
+    pageSections.forEach(section => navObserver.observe(section));
 
+    // Menu category filters + search. One combined filter prevents one control
+    // from accidentally overriding the other.
+    const filterButtons = [...document.querySelectorAll(".filter-btn")];
+    const menuCards = [...document.querySelectorAll(".menu-card")];
+    const menuSearch = document.getElementById("menuSearch");
+    const noResults = document.getElementById("noResults");
+    let activeCategory = "all";
+
+    function applyMenuFilters() {
+      const searchTerm = menuSearch.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      menuCards.forEach(card => {
+        const categoryMatches = activeCategory === "all" || card.dataset.category === activeCategory;
+        const nameMatches = (card.dataset.name || "").toLowerCase().includes(searchTerm);
+        const show = categoryMatches && nameMatches;
+        card.classList.toggle("hidden", !show);
+        if (show) visibleCount++;
+      });
+
+      noResults.classList.toggle("show", visibleCount === 0);
+    }
+
+    filterButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        activeCategory = button.dataset.filter;
+        filterButtons.forEach(item => {
+          const selected = item === button;
+          item.classList.toggle("active", selected);
+          item.setAttribute("aria-pressed", String(selected));
+        });
+        applyMenuFilters();
+      });
+    });
+    menuSearch.addEventListener("input", applyMenuFilters);
+
+    // Shopping cart.
+    const cart = new Map();
+    const cartItems = document.getElementById("cartItems");
+    const cartTotal = document.getElementById("cartTotal");
+    const cartCount = document.getElementById("cartCount");
+    const cartSummary = document.getElementById("cartSummary");
+
+    function getCartQuantity() {
+      let count = 0;
+      cart.forEach(item => count += item.quantity);
+      return count;
+    }
+
+    function renderCart() {
+      cartItems.replaceChildren();
+      let total = 0;
+      const count = getCartQuantity();
+      cartCount.textContent = count;
+      cartSummary.textContent = `${count} ${count === 1 ? "item" : "items"}`;
+
+      if (cart.size === 0) {
+        const empty = document.createElement("p");
+        empty.className = "cart-empty";
+        empty.textContent = "Your cart is empty. Add something delicious from the menu.";
+        cartItems.appendChild(empty);
+      }
+
+      cart.forEach((item, name) => {
+        total += item.price * item.quantity;
+
+        const row = document.createElement("div");
+        row.className = "cart-row";
+
+        const description = document.createElement("div");
+        const productName = document.createElement("div");
+        productName.className = "cart-product-name";
+        productName.textContent = name;
+        const productPrice = document.createElement("div");
+        productPrice.className = "cart-product-price";
+        productPrice.textContent = `₹${item.price} each`;
+        description.append(productName, productPrice);
+
+        const controls = document.createElement("div");
+        controls.className = "qty-controls";
+
+        const minus = document.createElement("button");
+        minus.type = "button";
+        minus.textContent = "−";
+        minus.setAttribute("aria-label", `Remove one ${name}`);
+        minus.addEventListener("click", () => changeQuantity(name, -1));
+
+        const quantity = document.createElement("span");
+        quantity.textContent = item.quantity;
+
+        const plus = document.createElement("button");
+        plus.type = "button";
+        plus.textContent = "+";
+        plus.setAttribute("aria-label", `Add one ${name}`);
+        plus.addEventListener("click", () => changeQuantity(name, 1));
+
+        controls.append(minus, quantity, plus);
+
+        const lineTotal = document.createElement("strong");
+        lineTotal.textContent = `₹${item.price * item.quantity}`;
+
+        row.append(description, controls, lineTotal);
+        cartItems.appendChild(row);
+      });
+
+      cartTotal.textContent = total.toLocaleString("en-IN");
+    }
+
+    function changeQuantity(name, change) {
+      const item = cart.get(name);
+      if (!item) return;
+      item.quantity += change;
+      if (item.quantity <= 0) cart.delete(name);
+      renderCart();
+    }
+
+    document.querySelectorAll(".add-cart").forEach(button => {
+      button.addEventListener("click", () => {
+        const name = button.dataset.name;
+        const price = Number(button.dataset.price);
+        if (!name || !Number.isFinite(price) || price <= 0) return;
+
+        const existing = cart.get(name);
+        if (existing) existing.quantity++;
+        else cart.set(name, { price, quantity: 1 });
+
+        renderCart();
+        const originalText = button.textContent;
+        button.textContent = "Added ✓";
+        window.setTimeout(() => button.textContent = originalText, 900);
+      });
+    });
+
+    document.getElementById("clearCart").addEventListener("click", () => {
+      cart.clear();
+      renderCart();
+    });
+
+    document.getElementById("cartJump").addEventListener("click", () => {
+      document.getElementById("cartSection").scrollIntoView({ behavior: "smooth" });
+    });
+
+    function validWhatsAppNumber(number) {
+      return /^\d{10,15}$/.test(number);
+    }
+
+    function openWhatsApp(message) {
+      if (!validWhatsAppNumber(BUSINESS.whatsapp)) {
+        alert("Please add the real café WhatsApp number in the BUSINESS settings near the bottom of index.html.");
+        return;
+      }
+      const url = `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    document.getElementById("orderWhatsApp").addEventListener("click", () => {
+      if (cart.size === 0) {
+        alert("Your cart is empty. Please add an item first.");
+        return;
+      }
+
+      let total = 0;
+      const lines = [];
+      cart.forEach((item, name) => {
+        const lineTotal = item.price * item.quantity;
+        total += lineTotal;
+        lines.push(`${name} × ${item.quantity} — ₹${lineTotal}`);
+      });
+
+      const message = [
+        "Hello The Copper Kettle Café!",
+        "I'd like to enquire about this order:",
+        "",
+        ...lines,
+        "",
+        `Estimated total: ₹${total}`,
+        "",
+        "Please confirm availability and the final amount. Thank you!"
+      ].join("\n");
+
+      openWhatsApp(message);
+    });
+
+    // Reservation modal.
+    const bookingModal = document.getElementById("bookingModal");
+    const bookingForm = document.getElementById("bookingForm");
+    const bookingDate = document.getElementById("bookingDate");
+    const bookingMessage = document.getElementById("bookingMessage");
+
+    const today = new Date();
+    const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    bookingDate.min = localToday;
+
+    function openModal(modal) {
+      modal.classList.add("open");
+      document.body.classList.add("modal-open");
+      const focusable = modal.querySelector("input, button, select");
+      if (focusable) focusable.focus();
+    }
+
+    function closeModal(modal) {
+      modal.classList.remove("open");
+      if (!document.querySelector(".modal.open")) document.body.classList.remove("modal-open");
+    }
+
+    document.querySelectorAll("[data-open-booking]").forEach(button => {
+      button.addEventListener("click", () => {
+        bookingMessage.textContent = "";
+        openModal(bookingModal);
+      });
+    });
+
+    document.querySelectorAll("[data-close-modal]").forEach(button => {
+      button.addEventListener("click", () => closeModal(button.closest(".modal")));
+    });
+
+    document.querySelectorAll(".modal").forEach(modal => {
+      modal.addEventListener("click", event => {
+        if (event.target === modal) closeModal(modal);
+      });
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        document.querySelectorAll(".modal.open").forEach(closeModal);
+      }
+    });
+
+    bookingForm.addEventListener("submit", event => {
+      event.preventDefault();
+      if (!bookingForm.reportValidity()) return;
+
+      const data = new FormData(bookingForm);
+      const message = [
+        "Hello The Copper Kettle Café!",
+        "I'd like to request a table reservation:",
+        "",
+        `Name: ${data.get("name")}`,
+        `Phone: ${data.get("phone")}`,
+        `Date: ${data.get("date")}`,
+        `Preferred time: ${data.get("time")}`,
+        `Guests: ${data.get("guests")}`,
+        "",
+        "Please confirm whether this time is available."
+      ].join("\n");
+
+      if (validWhatsAppNumber(BUSINESS.whatsapp)) {
+        openWhatsApp(message);
+        bookingMessage.textContent = "WhatsApp opened with your request. Send the message to contact the café.";
+      } else {
+        bookingMessage.textContent = "Reservation form validated. Add the café's real WhatsApp number in the BUSINESS settings to send this request.";
+      }
+    });
+
+    // Gallery lightbox.
+    const lightboxModal = document.getElementById("lightboxModal");
+    const lightboxImage = document.getElementById("lightboxImage");
+
+    document.querySelectorAll(".gallery-item").forEach(button => {
+      button.addEventListener("click", () => {
+        lightboxImage.src = button.dataset.image;
+        lightboxImage.alt = button.querySelector("img").alt;
+        openModal(lightboxModal);
+      });
+    });
+
+    lightboxImage.addEventListener("error", () => {
+      lightboxImage.alt = "Image could not be loaded.";
+    });
+
+    // Review slider.
+    const reviewCards = [...document.querySelectorAll(".review-card")];
+    const reviewDots = document.getElementById("reviewDots");
+    let activeReview = 0;
+
+    reviewCards.forEach((card, index) => {
+      const dot = document.createElement("span");
+      dot.className = "review-dot" + (index === 0 ? " active" : "");
+      reviewDots.appendChild(dot);
+    });
+
+    function showReview(index) {
+      activeReview = (index + reviewCards.length) % reviewCards.length;
+      reviewCards.forEach((card, i) => card.classList.toggle("active", i === activeReview));
+      [...reviewDots.children].forEach((dot, i) => dot.classList.toggle("active", i === activeReview));
+    }
+
+    document.getElementById("reviewPrev").addEventListener("click", () => showReview(activeReview - 1));
+    document.getElementById("reviewNext").addEventListener("click", () => showReview(activeReview + 1));
+
+    // Reveal-on-scroll animations, with fallback if IntersectionObserver is unavailable.
+    const revealElements = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealElements.forEach(element => revealObserver.observe(element));
+    } else {
+      revealElements.forEach(element => element.classList.add("visible"));
+    }
+
+    // Opening indicator uses the visitor's local device time.
+    function updateOpeningStatus() {
+      const now = new Date();
+      const hour = now.getHours();
+      const isOpen = hour >= BUSINESS.openingHour && hour < BUSINESS.closingHour;
+      const status = document.getElementById("openStatus");
+      const dot = document.getElementById("statusDot");
+      status.textContent = isOpen
+        ? `Sample hours: Open now · Closes at ${BUSINESS.closingHour % 12 || 12}:00 ${BUSINESS.closingHour >= 12 ? "PM" : "AM"}`
+        : `Sample hours: Closed · Opens at ${BUSINESS.openingHour % 12 || 12}:00 ${BUSINESS.openingHour >= 12 ? "PM" : "AM"}`;
+      dot.classList.toggle("closed", !isOpen);
+    }
+    updateOpeningStatus();
+
+    // Back-to-top control.
+    const backToTop = document.getElementById("backToTop");
+    window.addEventListener("scroll", () => {
+      backToTop.classList.toggle("show", window.scrollY > 500);
+    }, { passive: true });
+    backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+    // Floating WhatsApp contact. Uses the same configured business number.
+    document.getElementById("floatingWhatsApp").addEventListener("click", event => {
+      event.preventDefault();
+      openWhatsApp("Hello! I'd like to know more about The Copper Kettle Café.");
+    });
+
+    // Initial UI state.
+    renderCart();
+    applyMenuFilters();
+  </script>
 </body>
 </html>
