@@ -618,8 +618,8 @@
     
     const BUSINESS = {
       whatsapp: "918208744379", 
-      openingHour: "9:00 AM",           
-      closingHour: "11:00 PM",           
+      openingHour: 9,          
+      closingHour: 23,           
       timezoneNote: "Local device time"
     };
 
@@ -973,8 +973,8 @@
       const status = document.getElementById("openStatus");
       const dot = document.getElementById("statusDot");
       status.textContent = isOpen
-        ? `Sample hours: Open now · Closes at ${BUSINESS.closingHour % 12 || 12}:00 ${BUSINESS.closingHour >= 12 ? "PM" : "AM"}`
-        : `Sample hours: Closed · Opens at ${BUSINESS.openingHour % 12 || 12}:00 ${BUSINESS.openingHour >= 12 ? "PM" : "AM"}`;
+        ? `Working hours: Open now · Closes at ${BUSINESS.closingHour % 12 || 12}:00 ${BUSINESS.closingHour >= 12 ? "PM" : "AM"}`
+        : `Working hours: Closed · Opens at ${BUSINESS.openingHour % 12 || 12}:00 ${BUSINESS.openingHour >= 12 ? "PM" : "AM"}`;
       dot.classList.toggle("closed", !isOpen);
     }
     updateOpeningStatus();
